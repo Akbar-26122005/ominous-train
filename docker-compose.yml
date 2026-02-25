@@ -1,0 +1,46 @@
+services:
+  web:
+    build: ./web
+    container_name: web
+    command: python app.py
+    ports:
+      - 8000:8000
+    expose:
+      - 8000
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DB_USER=admin
+      - DB_PASSWORD=admin
+      - DB_NAME=mydb
+  db:
+    image: postgres:16-alpine
+    container_name: db
+    ports:
+      - 5432:5432
+    expose:
+      - 5432
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=mydb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - db:/var/lib/postgresql/data
+    restart: unless-stopped
+  adminer:
+    image: adminer:latest
+    container_name: adminer
+    ports:
+      - 8080:8080
+    expose:
+      - 8080
+
+volumes:
+  db:

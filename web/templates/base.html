@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Счетчик заметок{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="navbar-brand"
+                >Счетчик заметок</a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Переключить навигацию" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li><a href="{{ url_for('index') }}" class="nav-link">Главная</a></li>
+                    <li><a href="{{ url_for('add_note') }}" class="nav-link">Добавить заметку</a></li>
+                    <li><a href="{{ url_for('notes_count') }}" class="nav-link">Количество заметок</a></li>
+                    <li><a href="{{ url_for('notes_list') }}" class="nav-link">Список заметок</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content">
+        {% with message = get_message() %}
+                {% if message %}
+                    <div
+                        class="alert alert-{{ message['type'] }} alert-dismissible fade show mt-3 w-100"
+                        role="alert"
+                        id="{{ message['id'] }}"
+                        data-message-id="{{ message['id'] }}"
+                        data-auto-dismiss="5000">
+                        {{ message['text'] }}
+                        <button class="btn-close" data-bs-dismiss="alert" aria-label="Close" onclick="closeMessage()"></button>
+                    </div>
+                {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="container body-content">
+        {% block content %}{% endblock %}
+        <hr />
+        {% block footer %}
+            <p>&copy; Мое приложение - {{ current_year }}</p>
+        {% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+        function closeMessage() {
+            fetch('/remove-message', { method: 'POST' })
+        }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}
+    super() | Список заметок
+{% endblock %}
+
+{% block content %}
+  <h2>Список заметок</h2>
+  <hr />
+  <table class="table">
+    <tr>
+      <th>Заголовок</th>
+      <th>Содержимое</th>
+    </tr>
+    {% with notes = get_notes() %}
+      {% if notes %}
+        {% for note in notes %}
+          <tr>
+            <td>{{ note['title'] }}</td>
+            <td>{{ note['content'] }}</td>
+            <td>
+              <a href="/remove-note/{{ note['note_id'] }}">Удалить</a>
+            </td>
+          </tr>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </table>
+{% endblock %}
+
+{% block footer %}
+  {{ super() }}
+{% endblock %}

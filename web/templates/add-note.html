@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {{ super() }} | Создание заметки
+{% endblock %}
+
+{% block content %}
+  <div class="container body-content">
+    <h2>Новая заметка</h2>
+    <form action="/add" method="post" class="form-horizontal">
+      <hr />
+      <div class="form-group">
+        <label class="control-label col-md-2">Заголовок</label>
+        <div class="col-md-10">
+          <input
+            type="text"
+            name="title"
+            class="form-control text-box single-line">
+        </div>
+      </div>
+      <br />
+  
+      <div class="form-group">
+        <label class="control-label col-md-2">Содержимое</label>
+        <div class="col-md-">
+          <textarea
+            type="text"
+            name="content"
+            class="form-control multy-line">
+          </textarea>
+        </div>
+      </div>
+      <br />
+  
+      <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Создать" class="btn btn-success" />
+        </div>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+
+{% block footer %}
+  {{ super() }}
+{% endblock %}
